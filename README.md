@@ -32,6 +32,24 @@ Then run from this directory:
 
 Open http://localhost:8080. The script builds the application and initializes a dedicated H2 database in `.demo-db/` on first launch. Subsequent launches preserve changes. If `PETCLINIC_DB` is set, the script uses that database without initializing it; configure its schema and credentials separately. The application never initializes its schema automatically. Set `PORT`, `PETCLINIC_DB_USER` and `PETCLINIC_DB_PASSWORD` as needed. For the local H2 demo, the script defaults `PETCLINIC_SECURE_COOKIE` to `false` for HTTP. With an external database, the application keeps its secure-cookie default unless explicitly configured.
 
+## Startup settings
+
+**Availability:** Unreleased (0.5.0-SNAPSHOT).
+
+The application reads JVM system properties first, then the named environment
+variables, then the defaults below. An empty value stops lookup. The secure-cookie setting
+accepts only lowercase `true` or `false`. A typo or mixed case now fails startup
+instead of silently changing cookie security. The local demo script sets its
+own environment values as described above.
+
+| JVM property | Environment variable | Application default |
+| --- | --- | --- |
+| `petclinic.db.url` | `PETCLINIC_DB` | `jdbc:h2:mem:petclinic;DB_CLOSE_DELAY=-1` |
+| `petclinic.db.user` | `PETCLINIC_DB_USER` | Empty |
+| `petclinic.db.password` | `PETCLINIC_DB_PASSWORD` | Empty |
+| `petclinic.port` | `PORT` | 8080 (0–65535, zero selects a free port) |
+| `petclinic.secure-cookie` | `PETCLINIC_SECURE_COOKIE` | `true` |
+
 ## Build and deploy
 
 `mvn clean package` runs the tests and produces the thin executable JAR in `target/`, its runtime dependencies in `target/lib/`, and `target/petclinic-1.0-SNAPSHOT-deployment.tar.gz`. The archive contains the JAR, `lib/` and license notices. Extract it and run `java -jar petclinic-1.0-SNAPSHOT.jar` with a configured, initialized database. It does not include fixtures or initialize the database.

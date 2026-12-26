@@ -16,6 +16,18 @@ Spring's JPA model maps relationships and its repository infrastructure supplies
 
 [ClinicService.java](../src/main/java/pvrlabs/coilbase/samples/petclinic/owner/ClinicService.java) makes each write boundary explicit with `db.transactional`, for example `db.transactional(() -> owners.insert(form))`. Repository calls within that boundary participate in the transaction; failures roll it back. The database unique constraint handles duplicate pet names under concurrent writes. Explicit boundaries make the write scope easy to find, but developers must choose and test them rather than relying on Spring's transaction annotations and persistence context.
 
+### Loading vets and specialties
+
+**Availability:** Unreleased (0.5.0-SNAPSHOT).
+
+Spring PetClinic declares an eager many-to-many relationship on `Vet`.
+[VetRepository](../src/main/java/pvrlabs/coilbase/samples/petclinic/vet/VetRepository.java)
+loads it explicitly. The first query selects a page of five vets or the full
+list in ID order. The second fetches specialties for those IDs in one batch.
+Grouping by vet ID lets the repository construct each vet with its specialties
+in name order or an empty list. An empty page skips the second query.
+The HTML page also queries the total vet count.
+
 ## Application responsibilities
 
 The application configures HikariCP. CoilBase closes the primary datasource at shutdown. It validates fields, decodes URL-encoded forms and resolves English or Spanish from `Accept-Language`. A bounded, process-local session holds CSRF tokens and one-use flash messages. Sessions do not survive restart or work across instances. Cookie security defaults to enabled; use the local HTTP override only for development.

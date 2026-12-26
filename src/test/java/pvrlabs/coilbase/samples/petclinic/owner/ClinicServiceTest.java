@@ -2,26 +2,56 @@ package pvrlabs.coilbase.samples.petclinic.owner;
 
 import static org.junit.jupiter.api.Assertions.*;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import org.h2.jdbcx.JdbcDataSource;
+import org.jdbi.v3.core.Jdbi;
+import org.jdbi.v3.core.statement.SqlLogger;
+import org.jdbi.v3.core.statement.StatementContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import pvrlabs.coilbase.Dialects;
 import pvrlabs.coilbase.RepositoryContext;
+import pvrlabs.coilbase.samples.petclinic.vet.Specialty;
+import pvrlabs.coilbase.samples.petclinic.vet.Vet;
+import pvrlabs.coilbase.samples.petclinic.vet.VetRepository;
 
 class ClinicServiceTest {
+    protected Jdbi jdbi;
     protected RepositoryContext db;
     protected ClinicService clinic;
 
     @BeforeEach void prepare() {
         var source = new JdbcDataSource();
         source.setURL("jdbc:h2:mem:" + UUID.randomUUID() + ";DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000");
-        db = RepositoryContext.create(source, Dialects.H2);
+        jdbi = Jdbi.create(source);
+        db = RepositoryContext.create(jdbi, Dialects.H2);
         db.executeScriptResource("/schema.sql");
         db.executeScriptResource("/data.sql");
         clinic = new ClinicService(db, new OwnerRepository(db), new PetRepository(db), new VisitRepository(db));
+    }
+
+    @Test void vetReadsBatchSpecialtiesAndSkipEmptyPages() {
+        var vets = new VetRepository(db);
+        var logger = new SqlLogger() {
+            int statements;
+            @Override public void logBeforeExecution(StatementContext context) { statements++; }
+        };
+        jdbi.setSqlLogger(logger);
+        var all = vets.all();
+        assertEquals(2, logger.statements);
+        assertEquals(List.of(1, 2, 3, 4, 5, 6), all.stream().map(Vet::id).toList());
+        assertTrue(all.getFirst().specialties().isEmpty());
+        assertEquals(List.of(new Specialty(3, "dentistry"), new Specialty(2, "surgery")),
+                all.get(2).specialties());
+        assertEquals(all.subList(0, 5), vets.page(0));
+        assertEquals(4, logger.statements);
+        assertEquals(all.subList(5, 6), vets.page(5));
+        assertEquals(6, logger.statements);
+        assertTrue(vets.page(10).isEmpty());
+        assertEquals(7, logger.statements);
     }
 
     @Test void failedTransactionRollsBackVisitAndConnectionRecovers() {

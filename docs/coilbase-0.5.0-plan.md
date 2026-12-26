@@ -35,18 +35,16 @@ to distinguish intentional differences from regressions.
 
 ## 3. Adopt CoilBase conventions where they help
 
-- [ ] Start with [AppConfig](../src/main/java/pvrlabs/coilbase/samples/petclinic/AppConfig.java).
+Choose conventions that preserve Spring PetClinic workflows and make the
+migration easier to follow. Keep the comparison focused on the resources
+needed to serve those workflows.
+
+- [x] Start with [AppConfig](../src/main/java/pvrlabs/coilbase/samples/petclinic/AppConfig.java).
   Read settings through `ConfigProperties` before opening the pool. Keep the
   existing environment names, port range including zero, empty H2 credentials
-  and secure-cookie default. Document property precedence. Test malformed
-  port and cookie settings. The typed boolean parser accepts only lowercase
+  and secure-cookie default. Document [property precedence](../README.md#startup-settings).
+  Test malformed port and cookie settings. The typed boolean parser accepts only lowercase
   `true` or `false`, a behavior change from `Boolean.parseBoolean`.
-- [ ] Evaluate optional Basic-protected diagnostics as a small counterpart
-  to Spring Actuator. Leave them disabled by default and during the baseline.
-  Require credentials when enabled. Test failed startup without credentials,
-  401 and authenticated access on the index and individual routes, and
-  continued anonymous access to the clinic. Keep secrets and patient data
-  out of diagnostic output. Measure enabled mode separately.
 - Keep constructor wiring in `PetClinicApplication`, generated controllers,
   static resources and one shared database context. Keep write transactions
   in `ClinicService`. Extract a configuration factory only when a test needs
@@ -58,10 +56,10 @@ to distinguish intentional differences from regressions.
 
 ## 4. Test one data-access change at a time
 
-- [ ] Start with `VetRepository.withSpecialties`. It runs one specialties
-  query per vet. Batch by vet ID for the selected page or full list. Preserve
-  vet order, specialty order, empty specialties, page boundaries and JSON.
-  Verify a bounded query count on both databases.
+- [x] Batch specialty reads in `VetRepository`. H2 and PostgreSQL tests
+  verify two queries for a nonempty page or full list and one for an
+  empty page. HTML pagination also needs a separate count. Preserve vet
+  and specialty order, empty specialties, page boundaries and JSON.
 - [ ] Separately evaluate parity with Spring's cached `findAll` and paged
   reads using the existing Caffeine dependency. Keep cached values immutable,
   bound the cache and define expiry. Compare cold and warm results with

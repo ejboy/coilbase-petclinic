@@ -4,6 +4,7 @@ import io.avaje.jex.Jex;
 import io.avaje.http.api.InvalidPathArgumentException;
 import java.time.Duration;
 import javax.sql.DataSource;
+import pvrlabs.coilbase.ConfigProperties;
 import pvrlabs.coilbase.jex.CoilBaseJexApplication;
 import pvrlabs.coilbase.samples.petclinic.owner.ClinicService;
 import pvrlabs.coilbase.samples.petclinic.owner.OwnerController;
@@ -62,6 +63,6 @@ public final class PetClinicApplication extends CoilBaseJexApplication {
     }
 
     public static void main(String[] args) {
-        new PetClinicApplication(AppConfig.fromEnv()).run();
+        new PetClinicApplication(AppConfig.from(new ConfigProperties())).run();
     }
 }

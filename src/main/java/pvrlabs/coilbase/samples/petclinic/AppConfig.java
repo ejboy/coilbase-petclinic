@@ -2,6 +2,7 @@ package pvrlabs.coilbase.samples.petclinic;
 
 import com.zaxxer.hikari.HikariDataSource;
 import java.util.Objects;
+import pvrlabs.coilbase.ConfigProperties;
 
 /** Application-owned startup settings; the datasource remains owned by CoilBase. */
 record AppConfig(String databaseUrl, String databaseUsername, String databasePassword,
@@ -17,14 +18,13 @@ record AppConfig(String databaseUrl, String databaseUsername, String databasePas
         }
     }
 
-    static AppConfig fromEnv() {
-        var env = System.getenv();
+    static AppConfig from(ConfigProperties properties) {
         return new AppConfig(
-                env.getOrDefault("PETCLINIC_DB", "jdbc:h2:mem:petclinic;DB_CLOSE_DELAY=-1"),
-                env.getOrDefault("PETCLINIC_DB_USER", ""),
-                env.getOrDefault("PETCLINIC_DB_PASSWORD", ""),
-                Boolean.parseBoolean(env.getOrDefault("PETCLINIC_SECURE_COOKIE", "true")),
-                Integer.parseInt(env.getOrDefault("PORT", "8080")));
+                properties.string("petclinic.db.url", "PETCLINIC_DB", "jdbc:h2:mem:petclinic;DB_CLOSE_DELAY=-1"),
+                properties.string("petclinic.db.user", "PETCLINIC_DB_USER", ""),
+                properties.string("petclinic.db.password", "PETCLINIC_DB_PASSWORD", ""),
+                properties.bool("petclinic.secure-cookie", "PETCLINIC_SECURE_COOKIE", true),
+                properties.integer("petclinic.port", "PORT", 8080, 0, 65535));
     }
 
     HikariDataSource createDataSource() {
