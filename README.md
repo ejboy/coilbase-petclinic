@@ -2,7 +2,7 @@
 
 A [CoilBase](https://github.com/PVRLabs/coilbase) port of [Spring PetClinic](https://github.com/spring-projects/spring-petclinic/tree/500158f732419217507c7656904b8e6aa1bcc0d6), using explicit services, SQL and JTE templates. This is a reference application, not a production-hardened deployment.
 
-The application supports owner search and editing, pets, visits, and veterinarian pages. It uses Avaje Jex routes, Jdbi-backed repositories, explicit service transactions and JTE templates. The [migration guide](docs/migration.md) explains these choices and their trade-offs. The [shared HTTP contract](contract/README.md) compares representative workflows with the pinned Spring application.
+The application supports owner search and editing, pets, visits, and veterinarian pages. It uses Avaje Jex routes, Jdbi-backed repositories, explicit service transactions and JTE templates. The [migration guide](docs/migration.md) traces the rewrite from JPA relationships to batched SQL and shows [how the port replaces `@Cacheable` with Caffeine](docs/migration.md#replacing-cacheable-with-caffeine). The [shared HTTP contract](contract/README.md) compares representative workflows with the pinned Spring application.
 
 In the original PostgreSQL experiment with CoilBase 0.1.0-preview4 and Spring Boot 4.1.0, the CoilBase application reached a database-backed owner page in a median 2.63 seconds, compared with 19.76 seconds for Spring. Application RSS medians were 125.9 MiB and 304.4 MiB respectively. These results compare complete applications under one short exploratory workload. They do not measure framework overhead or production capacity. See the [benchmark](benchmark/README.md) for the method, results and limitations.
 

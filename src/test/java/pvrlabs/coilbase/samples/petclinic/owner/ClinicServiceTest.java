@@ -33,25 +33,93 @@ class ClinicServiceTest {
         clinic = new ClinicService(db, new OwnerRepository(db), new PetRepository(db), new VisitRepository(db));
     }
 
-    @Test void vetReadsBatchSpecialtiesAndSkipEmptyPages() {
-        var vets = new VetRepository(db);
-        var logger = new SqlLogger() {
-            int statements;
-            @Override public void logBeforeExecution(StatementContext context) { statements++; }
-        };
+    private static class QueryCounter implements SqlLogger {
+        int statements;
+        @Override public void logBeforeExecution(StatementContext context) { statements++; }
+    }
+
+    @Test void ownerReadsBatchVisitsAndPreservePetAndVisitOrder() {
+        var date = LocalDate.of(2025, 1, 1);
+        for (int i = 12; i > 0; i--) clinic.createPet(1, "Pet%02d".formatted(i), date, 1);
+        var other = new PetRepository(db).forOwner(1).getLast();
+        assertTrue(clinic.bookVisit(1, 1, date.plusDays(1), "later"));
+        assertTrue(clinic.bookVisit(1, 1, date, "first"));
+        assertTrue(clinic.bookVisit(1, other.id(), date, "other pet"));
+        assertTrue(clinic.bookVisit(1, 1, date, "second"));
+
+        var logger = new QueryCounter();
         jdbi.setSqlLogger(logger);
-        var all = vets.all();
+        var pets = clinic.findOwner(1).orElseThrow().pets();
+        assertEquals(3, logger.statements);
+        assertEquals(13, pets.size());
+        assertEquals("Leo", pets.getFirst().name());
+        assertEquals(List.of("first", "second", "later"),
+                pets.getFirst().visits().stream().map(Visit::description).toList());
+        for (int i = 1; i <= 12; i++) {
+            assertEquals("Pet%02d".formatted(i), pets.get(i).name());
+            if (i < 12) assertTrue(pets.get(i).visits().isEmpty());
+        }
+        assertEquals(clinic.findPet(1, other.id()).orElseThrow(), pets.getLast());
+    }
+
+    @Test void ownerWithoutPetsSkipsVisitQuery() {
+        int id = clinic.createOwner(new OwnerForm("New", "Owner", "Street", "City", "1234567890"));
+        var logger = new QueryCounter();
+        jdbi.setSqlLogger(logger);
+        assertTrue(clinic.findOwner(id).orElseThrow().pets().isEmpty());
+        assertEquals(2, logger.statements);
+    }
+
+    @Test void vetReadsCacheFullListAndPagesSeparately() {
+        var vets = new VetRepository(db);
+        var logger = new QueryCounter();
+        jdbi.setSqlLogger(logger);
+        var all = vets.findAll();
         assertEquals(2, logger.statements);
         assertEquals(List.of(1, 2, 3, 4, 5, 6), all.stream().map(Vet::id).toList());
         assertTrue(all.getFirst().specialties().isEmpty());
         assertEquals(List.of(new Specialty(3, "dentistry"), new Specialty(2, "surgery")),
                 all.get(2).specialties());
-        assertEquals(all.subList(0, 5), vets.page(0));
-        assertEquals(4, logger.statements);
-        assertEquals(all.subList(5, 6), vets.page(5));
-        assertEquals(6, logger.statements);
-        assertTrue(vets.page(10).isEmpty());
-        assertEquals(7, logger.statements);
+        var first = vets.findAll(1).orElseThrow();
+        assertEquals(2, first.totalPages());
+        assertEquals(all.subList(0, 5), first.content());
+        assertEquals(5, logger.statements);
+        var second = vets.findAll(2).orElseThrow();
+        assertEquals(all.subList(5, 6), second.content());
+        assertEquals(8, logger.statements);
+
+        assertThrows(UnsupportedOperationException.class, all::clear);
+        assertThrows(UnsupportedOperationException.class, first.content()::clear);
+        assertThrows(UnsupportedOperationException.class, all.get(2).specialties()::clear);
+        assertEquals(all, vets.findAll());
+        assertEquals(first, vets.findAll(1).orElseThrow());
+        assertEquals(second, vets.findAll(2).orElseThrow());
+        assertEquals(8, logger.statements);
+    }
+
+    @Test void invalidVetPagesAreNeverCached() {
+        var vets = new VetRepository(db);
+        var logger = new QueryCounter();
+        jdbi.setSqlLogger(logger);
+        assertTrue(vets.findAll(0).isEmpty());
+        assertTrue(vets.findAll(-1).isEmpty());
+        assertEquals(0, logger.statements);
+
+        assertTrue(vets.findAll(Integer.MAX_VALUE).isEmpty());
+        assertTrue(vets.findAll(Integer.MAX_VALUE).isEmpty());
+        assertEquals(2, logger.statements);
+    }
+
+    @Test void emptyVetDirectoryStillHasAValidFirstPage() {
+        jdbi.useHandle(handle -> {
+            handle.execute("DELETE FROM vet_specialties");
+            handle.execute("DELETE FROM vets");
+        });
+        var vets = new VetRepository(db);
+        var first = vets.findAll(1).orElseThrow();
+        assertTrue(first.content().isEmpty());
+        assertEquals(0, first.totalPages());
+        assertTrue(vets.findAll(2).isEmpty());
     }
 
     @Test void failedTransactionRollsBackVisitAndConnectionRecovers() {

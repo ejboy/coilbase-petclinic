@@ -16,8 +16,9 @@ to distinguish intentional differences from regressions.
   from 4.1.0 to 4.2.1 in a [separate build](../benchmark/snapshots/0.5.0/README.md).
   Run the shared H2 checks, including committed rows and restart.
 - [x] Record a [local H2 pilot](../benchmark/snapshots/0.5.0/README.md#local-h2-pilot).
-- [ ] Run the PostgreSQL contract on disposable databases before measuring
-  on the dedicated VM. Retain the known flash-message difference in the checks.
+- [x] Run the [PostgreSQL contract](../benchmark/snapshots/0.5.0/README.md#postgresql-contract)
+  on disposable databases before measuring on the dedicated VM. Both H2 and
+  PostgreSQL now check the known flash-message difference.
 
 ## 2. Keep the deployment small
 
@@ -56,17 +57,23 @@ needed to serve those workflows.
 
 ## 4. Test one data-access change at a time
 
+Keep the domain relationships, ordering and repository operations close to
+Spring PetClinic's JPA model. Use straightforward JDBC queries where they
+simplify loading or avoid repeated work. Prefer a readable migration over
+further tuning for benchmark results.
+
 - [x] Batch specialty reads in `VetRepository`. H2 and PostgreSQL tests
-  verify two queries for a nonempty page or full list and one for an
-  empty page. HTML pagination also needs a separate count. Preserve vet
+  verify two queries for vets and specialties on a cache miss. HTML
+  pagination adds a count and skips both data queries for an empty page. Preserve vet
   and specialty order, empty specialties, page boundaries and JSON.
-- [ ] Separately evaluate parity with Spring's cached `findAll` and paged
-  reads using the existing Caffeine dependency. Keep cached values immutable,
-  bound the cache and define expiry. Compare cold and warm results with
-  caching on and off. Keep the original uncached comparison accessible.
-- [ ] Check `ClinicService.findOwner` with an owner having many pets.
-  Batch visits only if query counts warrant it. Verify visit order and pets
-  without visits. Preserve write boundaries and rollback tests.
+- [x] Map Spring's cached full and paged `findAll` reads to
+  [Caffeine in the repository](migration.md#replacing-cacheable-with-caffeine).
+  Verify immutable values and zero SQL on repeated reads. Keep the
+  [uncached control and results](../benchmark/snapshots/0.5.0/README.md#vet-cache-experiment).
+- [x] Batch visits in `ClinicService.findOwner`. With 13 pets the H2 test
+  counted 15 queries before batching and three after. H2 and PostgreSQL
+  tests verify three queries, two for owners without pets, visit order,
+  pets without visits and rollback. Write boundaries are unchanged.
 
 ## 5. Record the release comparison
 

@@ -50,6 +50,10 @@ status, _, second_page = request('/vets.html?page=2')
 assert status == 200 and 'Jenkins' in second_page and 'Carter' not in second_page
 assert request('/vets.html?page=0')[0] == 302
 assert request('/vets.html?page=999')[0] == 302
+if args.implementation == 'coilbase':
+    for page in (-1, 0, 2147483647):
+        status, headers, _ = request(f'/vets.html?page={page}')
+        assert status == 302 and headers['Location'] == '/vets.html?page=1', (page, status, headers)
 status, headers, body = request('/vets')
 assert status == 200 and headers.get('Content-Type', '').startswith('application/json')
 vets = json.loads(body)['vetList']
