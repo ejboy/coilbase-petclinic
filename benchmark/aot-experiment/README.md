@@ -119,7 +119,50 @@ python3 analyze.py evidence/runs > comparison.json
 The output matches [comparison.json](evidence/comparison.json). The captured
 [measurement script](measure.py) documents the launch flags, probes and sampling;
 it assumes a prepared disposable PostgreSQL fixture and matching deployments.
-This is a record of the measurement, not a turnkey reproduction package. The
-later revised Spring training script was syntax-checked but not rerun and is
-not included as a validated procedure. Full JVM logs, binaries, AOT caches,
-build outputs and raw database state are not published here.
+Full JVM logs, binaries, AOT caches, build outputs and raw database state
+remain outside the published evidence.
+
+## Separate AOT runs
+
+Use a disposable Linux guest with the deployment layout in [measure.py](measure.py).
+The five variants share four application directories. Both CoilBase variants
+use the same files. Use the database role `petclinic_aot`, set
+`PETCLINIC_AOT_PASSWORD` in the environment, and initialize matching
+`petclinic_aot_training` and `petclinic_aot_measure` PostgreSQL databases.
+The revised [training helper](train.py) records a Spring configuration for
+separate cache assembly and creates the CoilBase cache directly. This revision
+has only been syntax-checked. Keep Spring's absolute deployment paths unchanged
+during training, assembly and measurement.
+
+Use `-Xms64m -Xmx256m -XX:+UseSerialGC` during separate Spring cache
+assembly as well as training and measurement. Training and measurement
+check the JVM log for Serial GC. The `petclinic-aot-v1` protocol requires
+`lsof`, a free port 8080, `psql` and the adjacent `../scripts` helpers.
+The analyzer rejects mixed protocol versions. Keep the original study
+separate from new runs.
+
+After trusted assembly, record the hashes of all JARs and AOT caches once.
+The deployment must include `spring-old`, `spring-current`, `spring-aot`
+and `coilbase` directories, with `spring-aot/app-absolute.aot` and
+`coilbase/app.aot`. Keep the trusted manifest outside the deployment.
+The historical JAR-only manifest is insufficient. Do not regenerate the
+manifest on the measurement guest to resolve a failed check.
+
+```sh
+python3 verify-deployment.py "$DEPLOY" "$MANIFEST" --record
+```
+
+On the prepared guest, use a new output directory under an existing parent.
+Run the suite with privileges to read PostgreSQL PSS. The runner checks
+the trusted manifest before and after the suite and checks the measurement
+database fingerprint before and after every launch. Keep the recorded
+fixture, manifest and script hashes with the private run evidence.
+
+```sh
+python3 verify-deployment.py "$DEPLOY" "$MANIFEST"
+bash run-rounds.sh "$DEPLOY" "$MANIFEST" "$NEW_OUTPUT"
+python3 analyze.py "$NEW_OUTPUT"
+```
+
+This procedure measures startup and quiet memory separately from the standard
+release workload. Review logs locally and publish only selected evidence.

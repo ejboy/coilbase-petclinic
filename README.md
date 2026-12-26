@@ -4,7 +4,9 @@ A [CoilBase](https://github.com/PVRLabs/coilbase) port of [Spring PetClinic](htt
 
 The application supports owner search and editing, pets, visits, and veterinarian pages. It uses Avaje Jex routes, Jdbi-backed repositories, explicit service transactions and JTE templates. The [migration guide](docs/migration.md) explains these choices and their trade-offs. The [shared HTTP contract](contract/README.md) compares representative workflows with the pinned Spring application.
 
-In a small PostgreSQL experiment, the CoilBase application reached a database-backed owner page in a median 2.63 seconds, compared with 19.76 seconds for Spring. Application RSS medians were 125.9 MiB and 304.4 MiB respectively. These results compare complete applications under one short exploratory workload. They do not measure framework overhead or production capacity. See the [benchmark](benchmark/README.md) for the method, results and limitations.
+In the original PostgreSQL experiment with CoilBase 0.1.0-preview4 and Spring Boot 4.1.0, the CoilBase application reached a database-backed owner page in a median 2.63 seconds, compared with 19.76 seconds for Spring. Application RSS medians were 125.9 MiB and 304.4 MiB respectively. These results compare complete applications under one short exploratory workload. They do not measure framework overhead or production capacity. See the [benchmark](benchmark/README.md) for the method, results and limitations.
+
+The [release comparison index](benchmark/snapshots/README.md) tracks results by CoilBase version.
 
 A separate [JVM AOT experiment](docs/aot-experiment.md) measures Spring Boot and CoilBase with trained caches and discusses the deployment tradeoffs.
 
@@ -19,7 +21,10 @@ The owner detail page uses the sample data and static assets from Spring PetClin
 
 ## Run locally
 
-Requires Java 25 and Maven. Run from this directory:
+Requires Java 25 and Maven. This branch uses CoilBase `0.5.0-SNAPSHOT`.
+First run `mvn clean install` in a [CoilBase 0.5.0 checkout](https://github.com/PVRLabs/coilbase/tree/release/0.5.0).
+See the [upgrade plan](docs/coilbase-0.5.0-plan.md) and [comparison inputs](benchmark/snapshots/0.5.0/README.md) for the exact revisions.
+Then run from this directory:
 
 ```sh
 ./run.sh

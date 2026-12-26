@@ -18,6 +18,6 @@ Spring's JPA model maps relationships and its repository infrastructure supplies
 
 ## Application responsibilities
 
-The application owns HikariCP and closes it at shutdown. It validates fields, decodes URL-encoded forms and resolves English or Spanish from `Accept-Language`. A bounded, process-local session holds CSRF tokens and one-use flash messages. Sessions do not survive restart or work across instances. Cookie security defaults to enabled; use the local HTTP override only for development.
+The application configures HikariCP. CoilBase closes the primary datasource at shutdown. It validates fields, decodes URL-encoded forms and resolves English or Spanish from `Accept-Language`. A bounded, process-local session holds CSRF tokens and one-use flash messages. Sessions do not survive restart or work across instances. Cookie security defaults to enabled; use the local HTTP override only for development.
 
 The port returns 404 for absent owner or pet resources and ignores submitted IDs when selecting update targets. It supports fewer locales than Spring and does not implement Actuator, WebJar endpoints or Spring's vet cache. Flash can be consumed by a different page before the redirect target. These differences and the absence of authentication matter when adapting the sample. Database-backed readiness can occur later than an HTTP root response, because the datasource is initialized on demand.

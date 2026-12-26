@@ -5,9 +5,13 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.request
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from launch import check_port, verify_listener
 
 parser = argparse.ArgumentParser()
 parser.add_argument('variant', choices=('spring-old', 'spring-current', 'spring-aot', 'coilbase', 'coilbase-aot'))
@@ -26,7 +30,7 @@ folder = deploy / ('coilbase' if kind == 'coilbase' else args.variant)
 jar = folder / ('petclinic-1.0-SNAPSHOT.jar' if kind == 'coilbase' else 'spring-petclinic-4.0.0-SNAPSHOT.jar')
 cache = folder / ('app-absolute.aot' if kind == 'spring' else 'app.aot')
 optimized = args.variant in ('spring-aot', 'coilbase-aot')
-command = ['java', '-Xms64m', '-Xmx256m', '-Xlog:gc']
+command = ['java', '-Xms64m', '-Xmx256m', '-XX:+UseSerialGC', '-Xlog:gc']
 if optimized:
     command += ['-XX:AOTMode=on', '-XX:AOTCache=' + str(cache), '-Xlog:aot']
 if args.variant == 'spring-aot':
@@ -35,7 +39,7 @@ command += ['-jar', str(jar)]
 env = os.environ.copy()
 jdbc = 'jdbc:postgresql://127.0.0.1:5432/' + args.database
 if kind == 'spring':
-    command += ['--server.port=8080', '--spring.datasource.url=' + jdbc,
+    command += ['--server.address=127.0.0.1', '--server.port=8080', '--spring.datasource.url=' + jdbc,
                 '--spring.datasource.username=petclinic_aot', '--spring.sql.init.mode=never']
     env['SPRING_DATASOURCE_PASSWORD'] = password
 else:
@@ -71,6 +75,7 @@ def get(path, expected=b''):
         return response.status == 200 and expected in body
 
 
+check_port(8080)
 samples = []
 with (args.output / 'application.log').open('w') as log:
     started = time.monotonic_ns()
@@ -85,12 +90,18 @@ with (args.output / 'application.log').open('w') as log:
                 try:
                     if get(path, expected):
                         readiness[name + '_ms'] = (time.monotonic_ns() - started) / 1e6
+                        if process.poll() is not None:
+                            raise RuntimeError(f'JVM exited during {name} readiness')
                         break
                 except (OSError, urllib.error.HTTPError):
                     pass
                 if time.monotonic() >= deadline:
                     raise TimeoutError(f'{name} readiness timed out')
                 time.sleep(.1)
+        # Keep listener inspection out of both timed probes.
+        verify_listener(process, 8080)
+        if 'Using Serial' not in (args.output / 'application.log').read_text(errors='replace'):
+            raise RuntimeError('Expected Serial GC during measurement')
         samples.append(sample(process.pid, 'readiness'))
         for path in ('/', '/owners/find', '/owners/1', '/vets.html', '/vets'):
             if not get(path):
@@ -106,7 +117,9 @@ with (args.output / 'application.log').open('w') as log:
                 raise RuntimeError('intended AOT cache was not opened')
             if kind == 'spring' and 'Starting AOT-processed' not in log_text:
                 raise RuntimeError('Spring AOT startup was not observed')
-        result = {'variant': args.variant, 'readiness': readiness, 'pid': process.pid,
+        if process.poll() is not None:
+            raise RuntimeError('JVM exited during measurement')
+        result = {'protocol': 'petclinic-aot-v1', 'variant': args.variant, 'readiness': readiness, 'pid': process.pid,
                   'quiet_seconds': args.quiet_seconds, 'samples': samples}
         (args.output / 'result.json').write_text(json.dumps(result, indent=2) + '\n')
     finally:
