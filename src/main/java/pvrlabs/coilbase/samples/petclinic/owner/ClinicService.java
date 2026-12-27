@@ -19,14 +19,22 @@ public final class ClinicService {
         this.pets = pets;
         this.visits = visits;
     }
-    private Pet withVisits(Pet pet) {
-        return new Pet(pet.id(), pet.ownerId(), pet.name(), pet.birthDate(), pet.type(), visits.forPet(pet.id()));
+    private static Pet withVisits(Pet pet, List<Visit> history) {
+        return new Pet(pet.id(), pet.ownerId(), pet.name(), pet.birthDate(), pet.type(), history);
+    }
+    private List<Pet> petsWithVisits(int ownerId) {
+        var owned = pets.forOwner(ownerId);
+        if (owned.isEmpty()) return List.of();
+        var histories = visits.forOwner(ownerId);
+        return owned.stream().map(pet -> withVisits(pet, histories.getOrDefault(pet.id(), List.of()))).toList();
     }
     Optional<Owner> findOwner(int id) {
         return owners.find(id).map(owner -> new Owner(owner.id(), owner.firstName(), owner.lastName(),
-                owner.address(), owner.city(), owner.telephone(), pets.forOwner(id).stream().map(this::withVisits).toList()));
+                owner.address(), owner.city(), owner.telephone(), petsWithVisits(id)));
     }
-    Optional<Pet> findPet(int ownerId, int petId) { return pets.find(ownerId, petId).map(this::withVisits); }
+    Optional<Pet> findPet(int ownerId, int petId) {
+        return pets.find(ownerId, petId).map(pet -> withVisits(pet, visits.forPet(pet.id())));
+    }
     List<Owner> searchOwners(String name, int offset) { return owners.search(name, offset); }
     int countOwners(String name) { return owners.count(name); }
     int createOwner(OwnerForm form) { return db.transactional(() -> owners.insert(form)); }

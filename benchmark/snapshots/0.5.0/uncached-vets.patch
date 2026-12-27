@@ -1,0 +1,12 @@
+--- a/src/main/java/pvrlabs/coilbase/samples/petclinic/vet/VetRepository.java
++++ b/src/main/java/pvrlabs/coilbase/samples/petclinic/vet/VetRepository.java
+@@ -59,3 +59,3 @@
+     public List<Vet> findAll() {
+-        return allVets.get("vets", key -> loadAll());
++        return loadAll();
+     }
+@@ -63,3 +63,3 @@
+     public Optional<VetPage> findAll(int page) {
+-        return Optional.ofNullable(pages.get(page, this::loadPage));
++        return Optional.ofNullable(loadPage(page));
+     }

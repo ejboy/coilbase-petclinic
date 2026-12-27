@@ -20,17 +20,22 @@ public final class VetController {
         int page;
         try { page = Integer.parseInt(context.queryParam("page", "1")); }
         catch (NumberFormatException exception) { context.writeEmpty(400); return; }
-        int pages = (vets.count() + 4) / 5;
-        if (page < 1 || page > Math.max(pages, 1)) {
+        if (page < 1) {
             context.redirect("/vets.html?page=1");
             return;
         }
-        views.render(context, "vets.jte", views.messages(context), Map.of("vets", vets.page((page - 1) * 5),
-                "page", page, "pages", pages));
+        var found = vets.findAll(page);
+        if (found.isEmpty()) {
+            context.redirect("/vets.html?page=1");
+            return;
+        }
+        var result = found.orElseThrow();
+        views.render(context, "vets.jte", views.messages(context), Map.of("vets", result.content(),
+                "page", page, "pages", result.totalPages()));
     }
     @Get("/vets")
     public void json(Context context) {
-        var result = vets.all().stream().map(vet -> Map.of("id", vet.id(), "firstName", vet.firstName(),
+        var result = vets.findAll().stream().map(vet -> Map.of("id", vet.id(), "firstName", vet.firstName(),
                 "lastName", vet.lastName(), "specialties", vet.specialties().stream()
                         .map(specialty -> Map.of("id", specialty.id(), "name", specialty.name(), "new", false)).toList(),
                 "nrOfSpecialties", vet.specialties().size(), "new", false)).toList();

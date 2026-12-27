@@ -1,0 +1,671 @@
+{
+  "protocol": "petclinic-http-v1",
+  "jvm_flags": [
+    "-Xms64m",
+    "-Xmx256m",
+    "-XX:+UseSerialGC",
+    "-Xlog:gc"
+  ],
+  "started": "2026-12-27T22:24:05.594832+00:00",
+  "system": "Linux",
+  "os_version": "6.8.0-134-generic",
+  "arch": "x86_64",
+  "java": "openjdk version \"25.0.4.1\" 2026-08-18 LTS",
+  "database": "PostgreSQL",
+  "rounds": 4,
+  "cycles": 20,
+  "quiet_seconds": 10,
+  "deployments": {
+    "coilbase-0.5.0": {
+      "bytes": 9848699,
+      "sha256": {
+        "petclinic-1.0-SNAPSHOT.jar": "db77ffcaf17b5c4c5415f264e1e3051ba7e23606e1ce033b31772fd99c4028b4",
+        "lib/._HikariCP-7.0.2.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._avaje-applog-1.2.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._avaje-http-api-3.12.1.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._avaje-jex-3.7.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._avaje-jex-static-content-3.7.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._caffeine-3.2.4.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._checker-qual-3.52.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._coilbase-core-0.5.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._coilbase-jex-0.5.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._error_prone_annotations-2.49.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._geantyref-2.0.1.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._h2-2.5.250.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jackson-annotations-2.22.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jackson-core-2.22.4.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jackson-databind-2.22.4.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jackson-datatype-jsr310-2.22.4.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jdbi3-core-3.55.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jspecify-1.0.0.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._jte-runtime-3.2.4.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._postgresql-42.7.10.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._slf4j-api-2.0.17.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/._slf4j-simple-2.0.17.jar": "1b4430cb61b255ad14dae536056ff409dfda4f283c6dfda395af32f8639eaa60",
+        "lib/HikariCP-7.0.2.jar": "f1e612fa27345be3107a85431e8a8aeb205c15364ab2f2d411e40a9d7bb08095",
+        "lib/avaje-applog-1.2.jar": "d1aa0ba97c77ee4428e3feb23d62231cfd00e2771b3fe4b79e7393f854273353",
+        "lib/avaje-http-api-3.12.1.jar": "eeff075ce5dbbb4c44750e0f96dc79e6b898da8fe7f07d7fddbf3ac2a842eb93",
+        "lib/avaje-jex-3.7.jar": "662172bdd7ff96bf693a25bdd02655cee955e2d041e4e950aa27954f37dab9a9",
+        "lib/avaje-jex-static-content-3.7.jar": "aa5e5bb5154c6cda5f8a428a0a150ac514a64d6ddcaa67fc3f3e991e501d67ab",
+        "lib/caffeine-3.2.4.jar": "9d9d2cfd681fd9272ded3d27c9930db12f89f732345975aa113ebc223bbf1224",
+        "lib/checker-qual-3.52.0.jar": "0b5bb1a4bdc4e4b1217482fe598efcaab4e1fba7b37f9412639178fc8116fc05",
+        "lib/coilbase-core-0.5.0.jar": "86642fcc8ccb14787aa62514c1171e8bbddf89945629890f50538355ccf19db5",
+        "lib/coilbase-jex-0.5.0.jar": "df3339dba1297848073e5da9b9b1a9c0c245c55fe4cc9cf953077304a04036d2",
+        "lib/error_prone_annotations-2.49.0.jar": "3b1003e51b8ae56fdbd7c71073e81d1683b97e6c4dff5a9151164d59b769d13c",
+        "lib/geantyref-2.0.1.jar": "386b535c079be7d65ddbe0ad9c00955155b7862225aa92b4c6553ab2b1ea95f9",
+        "lib/h2-2.5.250.jar": "82a80a2ac06901b03cdb233c663d21c4f49c884bf6d0cf85022729e8db9ab86f",
+        "lib/jackson-annotations-2.22.jar": "21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0",
+        "lib/jackson-core-2.22.4.jar": "2d30c375cddea9657a1e1ef97547a2694b663b355facb4de53a097782b312d1a",
+        "lib/jackson-databind-2.22.4.jar": "d4cbf8947087f305869826801913abdc50735a1fab2074a1993e7bc67ca974a3",
+        "lib/jackson-datatype-jsr310-2.22.4.jar": "ec961697cbd631935b6fb6f673406861c75243521fb67fec10b59f1412ac50f7",
+        "lib/jdbi3-core-3.55.0.jar": "6101be0886145b60be2d773b935017ecc2b0ce8d657c981a43d5cf2c19ddddf3",
+        "lib/jspecify-1.0.0.jar": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+        "lib/jte-runtime-3.2.4.jar": "42219157db480f0b030d0966ed8efa6acce493ed1395429a4db26797c7f15bb7",
+        "lib/postgresql-42.7.10.jar": "cab1cd67cfa25c25de4348e532298028288a877ba01c77d1619fe45416193387",
+        "lib/slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+        "lib/slf4j-simple-2.0.17.jar": "ddfea59ac074c6d3e24ac2c38622d2d963895e17f70b38ed4bdae4d780be6964"
+      }
+    },
+    "spring-4.2.1": {
+      "bytes": 66809268,
+      "sha256": {
+        "spring-petclinic-4.0.0-SNAPSHOT.jar": "f280549a5ec065ebb35429c1cae7661e91f09aad701724faa1ffc677a18babea",
+        "lib/HdrHistogram-2.2.2.jar": "22d1d4316c4ec13a68b559e98c8256d69071593731da96136640f864fa14fad8",
+        "lib/HikariCP-7.1.0.jar": "2be45c641b841e81df87292e181f2c203500c5f0e9a1676f135927387f3cf40b",
+        "lib/angus-activation-2.0.3.jar": "a6bd35c538cf90fff941ad6258c40c08fca0b5c9c3f536c657114f27ce0527a7",
+        "lib/antlr4-runtime-4.13.2.jar": "dd3e8a13a2d669bf84fb8d834de35ce4875f27157698d206241ec8488aadcaf7",
+        "lib/aspectjweaver-1.9.27.jar": "d8f63b252500ba50ec201a2e9fd1de74603e46c9537896b9b0b4cf14b22dbfa5",
+        "lib/attoparser-2.0.10.RELEASE.jar": "8e85ebd7cd6a3e894c8745fe30779943c1d0a6214201f9a053238fc82e9893fa",
+        "lib/bootstrap-5.3.8.jar": "991601b619666dd6d259d2dd3b38579f8f2a53341e22198ccb8d96ad7913e918",
+        "lib/byte-buddy-1.18.17.jar": "bb78cc9d290d13e27e86fe89fb171521516a33c9822a528c0f151bece5790276",
+        "lib/cache-api-1.1.1.jar": "9f34e007edfa82a7b2a2e1b969477dcf5099ce7f4f926fb54ce7e27c4a0cd54b",
+        "lib/caffeine-3.3.1.jar": "1f916d052a3f8c0c10951f343f043f176ff2d3c2f9e380e15f0be673c5e67c48",
+        "lib/checker-qual-3.55.1.jar": "857658c8bdcbff794949a8d9922f88d63ee3751c203c7cd7d21ea97f9e745288",
+        "lib/classmate-1.8.0.jar": "87356fc32fbb01f8cffd826281abe4f0677d9643c7e2912de11b11789a43aa62",
+        "lib/commons-logging-1.4.0.jar": "d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc",
+        "lib/error_prone_annotations-2.50.0.jar": "4667724877f1d37a689202da191e23efa7657c62eef93ccdac406eccfe5cdd0a",
+        "lib/font-awesome-4.7.0.jar": "d786751120afe993113902d3eaccb4f596cfd5c98583a2abd76f6a57a8af865a",
+        "lib/h2-2.5.252.jar": "90b11dc413da82070ef15fc943282c1408e6ffd34fa68998335fea8603b5ff20",
+        "lib/hibernate-core-7.4.18.Final.jar": "fdb08f5a28c35c916f18db9287b4ca470a7bd730236eccee50c4e68a53596313",
+        "lib/hibernate-models-1.1.2.jar": "d683d70e2592b23c5f2fbc3510d2e087aa61f2ac399a9090b941a1a42d3f3a98",
+        "lib/hibernate-validator-9.1.6.Final.jar": "cfd28c001c726db7a4ff68c25c8cfe4cf85af067cb068fca539c33d492339ff6",
+        "lib/istack-commons-runtime-4.1.2.jar": "7fd6792361f4dd00f8c56af4a20cecc0066deea4a8f3dec38348af23fc2296ee",
+        "lib/jackson-annotations-2.21.jar": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+        "lib/jackson-core-3.1.9.jar": "dc6e0d853415795ada57874748af9bbe48ac20d402f8d327368569fa1732ddb6",
+        "lib/jackson-databind-3.1.9.jar": "925583a256e5be730f9b58b86c76f63ab25f26e1a43ff52544de60418653a229",
+        "lib/jakarta.activation-api-2.1.4.jar": "c9db52100ce6c8aac95cc39075f95720d2e561b11f8051b81c121ad4effd7004",
+        "lib/jakarta.annotation-api-3.0.0.jar": "b01f55552284cfb149411e64eabca75e942d26d2e1786b32914250e4330afaa2",
+        "lib/jakarta.inject-api-2.0.1.jar": "f7dc98062fccf14126abb751b64fab12c312566e8cbdc8483598bffcea93af7c",
+        "lib/jakarta.persistence-api-3.2.0.jar": "be8a26b0e75c84c1b7600f759256fbc68d60333d89ec0ce3f784fc3ffa09aa8c",
+        "lib/jakarta.transaction-api-2.0.1.jar": "50c0a7c760c13ae6c042acf182b28f0047413db95b4636fb8879bcffab5ba875",
+        "lib/jakarta.validation-api-3.1.1.jar": "63ce00156388c365f3ac1be71fcfaf114682fc0c452020b5df6e7ec236e142ab",
+        "lib/jakarta.xml.bind-api-4.0.5.jar": "5e489b6c874c4119e003ff1403db523ee3a8959ec499f3de29e77245efccf216",
+        "lib/jaxb-core-4.0.9.jar": "6b014df25d22c8446cc2df0a378c5b2137747f197a731d99eb24c756b26f7e8d",
+        "lib/jaxb-runtime-4.0.9.jar": "93e09b7316b6af68d6e2083e4c297daf28e8957f45d725077af812c0b12c39ab",
+        "lib/jboss-logging-3.6.3.Final.jar": "7c12ee575508f81e22b1db9334b969d0ec54ef0fd1dcba24eeab1a44235fc366",
+        "lib/jspecify-1.0.1.jar": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66",
+        "lib/jul-to-slf4j-2.0.20.jar": "062249d0677a0e08039120a2292a8db064c69d04282bf562af2e54c53ff06976",
+        "lib/log4j-api-2.26.1.jar": "f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822",
+        "lib/log4j-to-slf4j-2.26.1.jar": "6b10bc838a3c773b3fd02979c7ef4e7a443371fa89bda4415d89099bbee224df",
+        "lib/logback-classic-1.6.8.jar": "3fb623a3dd20bcc00790616165a0d53b40b3a7407d78e56d985ad3a7bd1d2ef0",
+        "lib/logback-core-1.6.8.jar": "dc59a732c3fcb60b9a5df01c459a705fccf7dbe3b4858267265ffc72706685fa",
+        "lib/micrometer-commons-1.18.1.jar": "d01cbe477254327d478c7b830240a25500d63a409893dd1c6b080c012b1160c5",
+        "lib/micrometer-core-1.18.1.jar": "f77bf4d7ca59d67df6a39ec7538c21b3e9971925ade81aadbf5cba94ff263abf",
+        "lib/micrometer-jakarta9-1.18.1.jar": "de02fbcb986476de53e5a827a646117308db2fc25597cd10a9bc786e1546236a",
+        "lib/micrometer-observation-1.18.1.jar": "cbb7900c87820e8d86908b88b2e9132cd3ab72c4d5fa64454c226912683563d5",
+        "lib/mysql-connector-j-26.10.0.jar": "cef70caf532833c9ab8f41f74773ce22c08bf503fad215c9c2ee1e9db87e759e",
+        "lib/postgresql-42.7.15.jar": "9776fca62dfc84f312d5c1aff9791f6f3cf56d518a8eca4a3a8dca7a95ef8881",
+        "lib/slf4j-api-2.0.20.jar": "7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439",
+        "lib/snakeyaml-2.7.jar": "2e194eba45a67dee19a4e272f4a04b18de8054e9f598b094382f6dae0b0e4b5e",
+        "lib/spring-aop-7.1.1.jar": "5df8b5560545306fa31afeab4439491772faee6774e22f815f823e1482161df4",
+        "lib/spring-aspects-7.1.1.jar": "a531a6b5912769d68a11ac410867559f2cf830a3e0beb200a2e04f91dac1ae6d",
+        "lib/spring-beans-7.1.1.jar": "62abcf01b50bfbec2833e4a20feb81ba7a0115716b20f6e1b3e5bbbdafd3481b",
+        "lib/spring-boot-4.2.1.jar": "c1871a30b4b2ee99281e4beb1edddc429182e59991523774b3fad30f39850e7f",
+        "lib/spring-boot-actuator-4.2.1.jar": "db7c150a2e039234d2b016ede18dfd656686d99174e26fef0d0a17d68ebb6a0d",
+        "lib/spring-boot-actuator-autoconfigure-4.2.1.jar": "5be4ba22c26f26547da79e68c79e0153e96082cedb42e99a6af129caed89f9a9",
+        "lib/spring-boot-autoconfigure-4.2.1.jar": "7d4ee86a4419b322bf9a54fc68543f02302c5c7a247c8b2cbd7778e084e5ffcb",
+        "lib/spring-boot-cache-4.2.1.jar": "315f7f446b8d85753fc2c778b2a7d19454b089cd1dba009bcd5a2310ff33bbd3",
+        "lib/spring-boot-data-commons-4.2.1.jar": "376b687311861d142fc2d318044c9d2c4bfb7e9f746e642fe0f4b46e317c9641",
+        "lib/spring-boot-data-jpa-4.2.1.jar": "197a974791786a48e16322115be5647ee9c20559fcb1c50f8125e8fa00f9acc5",
+        "lib/spring-boot-health-4.2.1.jar": "1b560a00490f5a43b4d5178114fdf39296e8ab006dbb9e57c5f3bcb77ac2b817",
+        "lib/spring-boot-hibernate-4.2.1.jar": "c6286361b6083a3ab680450a7dea4ed91c253bbf15754f592026399062531769",
+        "lib/spring-boot-http-converter-4.2.1.jar": "52e88a70cfd06fffc129e1efc3280dfe1586dbdcffcb81a9755b2fb5f4c98e31",
+        "lib/spring-boot-jackson-4.2.1.jar": "514380571a85f316c83d810e1c77e6edc738dae2fc6a97099d0a474c948f704c",
+        "lib/spring-boot-jarmode-tools-4.2.1.jar": "7ebb25da59261abfaa2d5eafe3440f60b45ec74fd1d324fba5bffc5afb08c8a4",
+        "lib/spring-boot-jdbc-4.2.1.jar": "0976b7dbe40b8173caa6700a79b7bb6d9886a5a4ef166179c50b590d0fd7dfc3",
+        "lib/spring-boot-jpa-4.2.1.jar": "1a1055cffac150bc2568b2fb31b71e82202a65d74d2250bfb593afbe74a784d4",
+        "lib/spring-boot-micrometer-metrics-4.2.1.jar": "50ce4612a45260c862231f3cdcebe2c98e60d9675ad925c430fb5de15b21906b",
+        "lib/spring-boot-micrometer-observation-4.2.1.jar": "fab69de9246029d9d4ada4c3e717c345023dd0a3bbbdba59ba49311cf776bd31",
+        "lib/spring-boot-persistence-4.2.1.jar": "f3299bc9cc76763c422aeea0619a4a9dada0f5d515c3ec977f368a7738a41c6b",
+        "lib/spring-boot-servlet-4.2.1.jar": "521d9f36c4feb1c7ef3cfdb672a78f413e7847b5d92ac0c2bb5aed647944e1c6",
+        "lib/spring-boot-sql-4.2.1.jar": "2b312ff03d726f5983ebc650dd6411f0fa06b21fea8c4b468238e366931f6f55",
+        "lib/spring-boot-thymeleaf-4.2.1.jar": "f935bb55ec5804ad9fa7843c866302d6e80667c3b6f54ac934c59a27cbbeaec4",
+        "lib/spring-boot-tomcat-4.2.1.jar": "554efe0c0fc5d873785f15a4bc9cce5c4e7efd19bee5a9254deb5103b5645f7d",
+        "lib/spring-boot-transaction-4.2.1.jar": "c6bcf50777381dfb21320f630af7417ad90ceba679986fb96e38ce298ebd0b5e",
+        "lib/spring-boot-validation-4.2.1.jar": "7d103f7b60bca44971c66fc3d969ff4ca29f134f565630594059f66705348ff6",
+        "lib/spring-boot-web-server-4.2.1.jar": "bf5d0e1b3bd2a76b3d5e94aa7b83dba2c3902f8fc94f16b41212961c4753f6cb",
+        "lib/spring-boot-webmvc-4.2.1.jar": "84a9021d0aeecd3b1bdf6851f20aee6d9c0a3e81755f204974808109b216ad99",
+        "lib/spring-context-7.1.1.jar": "94981c5460f843a749400816b367f2d6f8d73a3f46b84c594ac5b8fe280a8d41",
+        "lib/spring-context-support-7.1.1.jar": "62a09bb8e3a4aecd2803ffd1f7a2f89c54fae8b930b01387b686cc2984931c8e",
+        "lib/spring-core-7.1.1.jar": "a3509bf54dddca757288445a9866f60eead836685884344bc3be8419a3764b62",
+        "lib/spring-data-commons-4.2.1.jar": "5eb47c17a7e2e313c198562cacff2e2d0e4077df602caf3cc4ee5ddbaa8ad924",
+        "lib/spring-data-jpa-4.2.1.jar": "edf258d1fd8639b711818fc868679ebe4137bd66a67d518756dee80e045458bd",
+        "lib/spring-expression-7.1.1.jar": "b52dd08738d00c169f8dafe74aab192f68815dce47c59b7a3e95e692e7fd97b9",
+        "lib/spring-jdbc-7.1.1.jar": "079b3325743d3049d4a03af81eb68db0994d08489246f0845614c09790507858",
+        "lib/spring-orm-7.1.1.jar": "1ec8d4cdbaabb9ea9537e057b9cb97b6b83d60ec7aaedd48a990976dd2d91cc3",
+        "lib/spring-tx-7.1.1.jar": "a921da9f3c51d6a75b6e5ef63bac2666346f366e0f6c7df9fbb37bd83156d246",
+        "lib/spring-web-7.1.1.jar": "9435f94c2060143380c8a83537fb65ca3e93212d8d60197d4c84cb56b1e0ce95",
+        "lib/spring-webmvc-7.1.1.jar": "d9f40e13f6481472ba3af66f723c6b8d7aadbae36a60ceb6976668394b527cb6",
+        "lib/thymeleaf-3.1.7.RELEASE.jar": "3b10820d4b81f227c26a77426b376197fe2d2572dbae8007a7c48227a3cb5c02",
+        "lib/thymeleaf-spring6-3.1.7.RELEASE.jar": "97e5a6608549755ace566ced0e7ad8995f3753e7fc54da6d8e004af4e1b4a0fb",
+        "lib/tomcat-embed-core-11.0.30.jar": "0743278a16033d44e83f70dd26f5a7cfad2d8d7f6068c76cfc3201c89a1323a9",
+        "lib/tomcat-embed-el-11.0.30.jar": "86efcb8abd3a2aba0abafc8cf970fe83a4cbaa74ea81d80e5a55b32a38046396",
+        "lib/tomcat-embed-websocket-11.0.30.jar": "0c3ec8f4da2fb0235c9d95b2043f08e6966233cb1bc93264fe58a685e37ef0e9",
+        "lib/txw2-4.0.9.jar": "d6343e5945d87266ca4e8974a0a2a876e1bd147a00fb65ed3f2e1a3a00f3a82a",
+        "lib/unbescape-1.1.8.RELEASE.jar": "b02195dca9c3b83dcc74234f25ed7eedceacf8f75904f984bc54fc4bb0e926d0",
+        "lib/webjars-locator-lite-1.1.3.jar": "7b67c4e69437a9c32b9c901bfaa056c7e2f1db62401757f02387c1f014bd00c4"
+      }
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "deployment": "coilbase-0.5.0",
+      "owner_ms": 1987.694329,
+      "quiet_mib": 125.8125,
+      "workload_and_quiet_mib": 125.8125,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 1.8883830000000001,
+          "response_bytes": [
+            1463
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 1.901897,
+          "response_bytes": [
+            1713
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 11.547443000000001,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 5.9822245,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 5.7621994999999995,
+          "response_bytes": [
+            2701
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 7.6080955,
+          "response_bytes": [
+            2762
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 2.040772,
+          "response_bytes": [
+            1883
+          ]
+        },
+        "/vets": {
+          "median_ms": 2.8804305,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 1,
+      "deployment": "spring-4.2.1",
+      "owner_ms": 14525.125028,
+      "quiet_mib": 300.56640625,
+      "workload_and_quiet_mib": 300.56640625,
+      "quiet_samples": 9,
+      "paths": {
+        "/": {
+          "median_ms": 8.8969355,
+          "response_bytes": [
+            2658
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 9.1133235,
+          "response_bytes": [
+            3250
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 34.8050605,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 23.602305,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 21.90612,
+          "response_bytes": [
+            4931
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 40.7927905,
+          "response_bytes": [
+            4499
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 14.16006,
+          "response_bytes": [
+            3925
+          ]
+        },
+        "/vets": {
+          "median_ms": 5.845981500000001,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "deployment": "spring-4.2.1",
+      "owner_ms": 15564.01923,
+      "quiet_mib": 298.515625,
+      "workload_and_quiet_mib": 298.515625,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 7.5206755,
+          "response_bytes": [
+            2658
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 9.539283000000001,
+          "response_bytes": [
+            3250
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 35.144060499999995,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 22.440355,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 21.8416905,
+          "response_bytes": [
+            4931
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 45.055966,
+          "response_bytes": [
+            4499
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 12.942343000000001,
+          "response_bytes": [
+            3925
+          ]
+        },
+        "/vets": {
+          "median_ms": 4.5872925,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 2,
+      "deployment": "coilbase-0.5.0",
+      "owner_ms": 2602.486206,
+      "quiet_mib": 125.16015625,
+      "workload_and_quiet_mib": 125.16015625,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 1.8053445,
+          "response_bytes": [
+            1463
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 2.36131,
+          "response_bytes": [
+            1713
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 12.7342515,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 7.0097505,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 6.788149499999999,
+          "response_bytes": [
+            2701
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 8.0884275,
+          "response_bytes": [
+            2762
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 2.248385,
+          "response_bytes": [
+            1883
+          ]
+        },
+        "/vets": {
+          "median_ms": 2.658134,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 3,
+      "deployment": "coilbase-0.5.0",
+      "owner_ms": 2349.96454,
+      "quiet_mib": 125.41796875,
+      "workload_and_quiet_mib": 125.41796875,
+      "quiet_samples": 9,
+      "paths": {
+        "/": {
+          "median_ms": 2.1765965,
+          "response_bytes": [
+            1463
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 2.0218545,
+          "response_bytes": [
+            1713
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 13.028013999999999,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 6.802642499999999,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 7.4446985,
+          "response_bytes": [
+            2701
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 9.051232,
+          "response_bytes": [
+            2762
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 1.931934,
+          "response_bytes": [
+            1883
+          ]
+        },
+        "/vets": {
+          "median_ms": 2.9902094999999997,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 3,
+      "deployment": "spring-4.2.1",
+      "owner_ms": 14230.694289,
+      "quiet_mib": 290.9296875,
+      "workload_and_quiet_mib": 290.9296875,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 7.178979,
+          "response_bytes": [
+            2658
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 9.8513145,
+          "response_bytes": [
+            3250
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 34.267266000000006,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 22.9771495,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 21.249458,
+          "response_bytes": [
+            4931
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 42.639534,
+          "response_bytes": [
+            4499
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 13.387652,
+          "response_bytes": [
+            3925
+          ]
+        },
+        "/vets": {
+          "median_ms": 5.250932000000001,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 4,
+      "deployment": "spring-4.2.1",
+      "owner_ms": 13772.708575,
+      "quiet_mib": 299.171875,
+      "workload_and_quiet_mib": 299.171875,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 7.7932355,
+          "response_bytes": [
+            2658
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 8.7633635,
+          "response_bytes": [
+            3250
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 32.7952125,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 21.043163,
+          "response_bytes": [
+            4180
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 21.0809985,
+          "response_bytes": [
+            4931
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 42.9883815,
+          "response_bytes": [
+            4499
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 13.869054,
+          "response_bytes": [
+            3925
+          ]
+        },
+        "/vets": {
+          "median_ms": 5.8424585,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    },
+    {
+      "round": 4,
+      "deployment": "coilbase-0.5.0",
+      "owner_ms": 2200.301704,
+      "quiet_mib": 138.80859375,
+      "workload_and_quiet_mib": 138.80859375,
+      "quiet_samples": 10,
+      "paths": {
+        "/": {
+          "median_ms": 1.987357,
+          "response_bytes": [
+            1463
+          ]
+        },
+        "/owners/find": {
+          "median_ms": 1.6275135,
+          "response_bytes": [
+            1713
+          ]
+        },
+        "/owners?lastName=Franklin": {
+          "median_ms": 11.7866325,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1": {
+          "median_ms": 7.2762435,
+          "response_bytes": [
+            2284
+          ]
+        },
+        "/owners/1/edit": {
+          "median_ms": 6.6448855,
+          "response_bytes": [
+            2701
+          ]
+        },
+        "/owners/1/pets/new": {
+          "median_ms": 7.876747,
+          "response_bytes": [
+            2762
+          ]
+        },
+        "/vets.html": {
+          "median_ms": 2.059018,
+          "response_bytes": [
+            1883
+          ]
+        },
+        "/vets": {
+          "median_ms": 2.954995,
+          "response_bytes": [
+            797
+          ]
+        }
+      }
+    }
+  ],
+  "scripts": {
+    "compare.py": "f3fc5e9b56019ad405ee49e56bb838be86b70e77e9ef1f3863c9e6822af506fe",
+    "run.py": "e29d0e94522637fec8cc4632e6f783e69850ecdb0c6dd5a3015c655948ab02e1",
+    "workload.py": "989ceddde2c017ec7939e0f80e09875e8d3580c9080277adfeaeedeecda2f926",
+    "report.py": "385ca881aa5660fe2adef6ce1971d41c5b81aada26bf800ca0a1a784f08a7cf2",
+    "fixture.py": "6af596b897abed24de6935474c1e2ee28886c869ae6b1e19aa81487eec62bc7f",
+    "launch.py": "84f56db34df64f5646aa616aed11fe06359712df0adee06394b4a2341385bda2"
+  },
+  "fixtures": {
+    "tables": {
+      "pets": "2974103b6afdb6edcfb1e55e1b1c9792058fef721b378dc5a208de85b7486115",
+      "vets": "4799351930e839107eefdee610c90cf6ca16d8f54837de0ac41d645aa0325b79",
+      "types": "3af6042b82e30c9336d9f16a8768a57af82896a3b7472f89a524c7ec78d14d11",
+      "owners": "aa8445b1049500c19aaf5cd2538fff975af35e39c2b5e6c4dc9b1f8956184dab",
+      "visits": "dd5be40389a911ea376076f29948668ec1348aed10a4e68228b8214558b8fcf1",
+      "specialties": "867efd8c74127856116f08d19058a89d9b1a2272649d751851b9a59926d4c597",
+      "vet_specialties": "f7a1968804ed57a9e588fcc0d3907ffd420569228e62e96a59980d6fe13ff413"
+    },
+    "settings": {
+      "jit": "on",
+      "work_mem": "4096",
+      "server_version": "18.7 (Ubuntu 18.7-1.pgdg24.04+5)",
+      "shared_buffers": "16384",
+      "max_connections": "100",
+      "server_encoding": "UTF8",
+      "random_page_cost": "4",
+      "effective_cache_size": "524288"
+    },
+    "collation": "C.UTF-8",
+    "schema": {
+      "columns": "613ab10c116cb5f4f44387050d699fb5a3382e42807f51e19d75ffe5b32f73ef",
+      "indexes": "4e5f9b28327182bb84db690329f4711212a364ab7c9c7529e6d8bb5fa9cb0253",
+      "constraints": "48b47c62ed868c2b9d094046c0ab12a68c01a20a890114b90dab50065adb52c4"
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # PetClinic performance observations
 
+[Run and publish a release comparison](RELEASES.md) with the shared H2 and PostgreSQL runner.
+
+See [versioned comparisons](snapshots/README.md) for later runs. The measurements below use CoilBase 0.1.0-preview4 and Spring Boot 4.1.0.
+
 On this small, warm-host PostgreSQL deployment, the CoilBase port reached both the root page and a database-backed owner page faster and used less application RSS than the pinned Spring application. In a short sequential read-only workload its median request time was lower for seven of eight paths; the cached Spring vet JSON was faster on the eighth. These are observations of two complete applications and their selected dependencies and defaults, not isolated framework costs or capacity limits.
 
 ![Comparison of database-backed owner response, application RSS and deployment size for Spring and CoilBase PetClinic](../docs/images/results.svg)
@@ -48,7 +52,7 @@ The response bodies also differ in size. These are the bytes read by the client 
 
 Spring's HTML responses are larger for these pages. Rendering, transferred bytes and other application differences are part of the measured request times; the results do not isolate HTTP-framework overhead.
 
-Spring caches vet data, while the port does not; the portability review also documented differing relationship queries. Application behavior, libraries, template engines and query patterns all contribute to these outcomes. The workload does not measure writes, concurrency, sustained load or scheduling interference from the developer host. The shared correctness suite previously exercised writes and database behavior independently; it is not a performance test. Further workload-specific tuning or different JVM, database and resource choices could change these results.
+In this run only Spring cached vet data. The port [added caching later](../docs/migration.md#replacing-cacheable-with-caffeine). The portability review also documented differing relationship queries. Application behavior, libraries, template engines and query patterns all contribute to these outcomes. The workload does not measure writes, concurrency, sustained load or scheduling interference from the developer host. The shared correctness suite previously exercised writes and database behavior independently; it is not a performance test. Further workload-specific tuning or different JVM, database and resource choices could change these results.
 
 The first Spring startup completed, but its analysis encountered a final sample after the process exited. The timing and earlier samples were preserved, the collector shutdown was corrected and smoke-tested, and the remaining runs continued in a new release. The extra pause and smoke run warmed the host between the first and later observations. One short run per workload and three observations per readiness endpoint do not establish repeatability across hosts or days. The first observation and later phases were recorded in separate runs.
 

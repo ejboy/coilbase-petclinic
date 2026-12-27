@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.UUID;
+import org.jdbi.v3.core.Jdbi;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,8 @@ class PostgresClinicTest extends ClinicServiceTest {
         source.setUser(System.getenv("PETCLINIC_TEST_POSTGRES_USER"));
         source.setPassword(System.getenv("PETCLINIC_TEST_POSTGRES_PASSWORD"));
         source.setCurrentSchema(schema);
-        db = RepositoryContext.create(source, Dialects.POSTGRES);
+        jdbi = Jdbi.create(source);
+        db = RepositoryContext.create(jdbi, Dialects.POSTGRES);
         db.executeScriptResource("/postgres/schema.sql");
         db.executeScriptResource("/postgres/data.sql");
         clinic = new ClinicService(db, new OwnerRepository(db), new PetRepository(db), new VisitRepository(db));

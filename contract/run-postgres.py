@@ -80,6 +80,8 @@ def run(kind, uri, schema, log, restart=False):
                 raise RuntimeError(f'{kind} startup timed out')
             check = ['restart.py'] if restart else ['shared.py', kind]
             subprocess.run([sys.executable, str(HERE / check[0]), base, *check[1:]], check=True)
+            if kind == 'coilbase' and not restart:
+                subprocess.run([sys.executable, str(HERE / 'coil-flash.py'), base], check=True)
         finally:
             process.terminate()
             try:

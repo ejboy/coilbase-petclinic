@@ -9,12 +9,16 @@ root = Path(sys.argv[1])
 spring_followup = Path(sys.argv[2]) if len(sys.argv) > 2 else root
 variants = ('spring-old', 'spring-current', 'spring-aot', 'coilbase', 'coilbase-aot')
 rows = {}
+protocols = set()
 for variant in variants:
     observations = []
     for round_number in range(1, 4):
         source = spring_followup if variant == 'spring-aot' else root
         directory = source / f'r{round_number}-{variant}'
         result = json.loads((directory / 'result.json').read_text())
+        protocols.add(result.get('protocol', 'unversioned'))
+        if len(protocols) > 1:
+            raise ValueError('Cannot combine AOT protocol versions')
         exit_info = json.loads((directory / 'exit.json').read_text())
         assert result['variant'] == variant and exit_info['returncode'] == 143, directory
         quiet = [sample for sample in result['samples'] if sample['phase'] == 'quiet']
@@ -23,8 +27,10 @@ for variant in variants:
         assert all(s['app']['rss_kib'] >= s['app']['pss_kib'] > 0
                    and s['postgres_pss_kib'] > 0 and s['mem_available_kib'] > 0
                    for s in result['samples']), directory
-        log = (directory / 'application-log.txt').read_text()
-        assert 'Using Serial' in log, directory
+        excerpt = directory / 'application-log.txt'
+        log = (excerpt if excerpt.exists() else directory / 'application.log').read_text()
+        if 'Using Serial' not in log:
+            raise ValueError(f'Serial GC missing in {directory}')
         if variant in ('spring-aot', 'coilbase-aot'):
             assert 'Opened AOT cache ' in log and 'unrecoverable error' not in log, directory
         if variant == 'spring-aot':
@@ -46,4 +52,6 @@ for variant in variants:
         values = [row[key] for row in observations]
         summaries[key] = {'median': statistics.median(values), 'min': min(values), 'max': max(values)}
     rows[variant] = {'runs': observations, 'summary': summaries}
+if protocols != {'unversioned'}:
+    rows = {'protocol': protocols.pop(), 'variants': rows}
 print(json.dumps(rows, indent=2))
