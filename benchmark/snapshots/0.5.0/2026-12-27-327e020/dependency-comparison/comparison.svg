@@ -41,6 +41,6 @@
 <text x="20" y="471">spring-4.2.1</text>
 <rect x="228" y="457" width="390.00" height="18" fill="#3d7650"/>
 <text x="628.00" y="471">63.71</text>
-<text x="20" y="518">Medians across launches. Each panel has its own zero-based scale.</text>
+<text x="20" y="518">Lower is better. Each panel has its own zero-based scale.</text>
 </g>
 </svg>

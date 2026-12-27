@@ -145,6 +145,7 @@ class ReleaseComparisonTest(unittest.TestCase):
         svg = ElementTree.fromstring(chart(info))
         labels = [element.text for element in svg.iter('{http://www.w3.org/2000/svg}text')]
         self.assertIn(name, labels)
+        self.assertTrue(any(label.startswith('Lower is better.') for label in labels))
         for value in ('140.00', '96.00', '1.00'):
             self.assertIn(value, labels)
 

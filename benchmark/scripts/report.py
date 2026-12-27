@@ -38,7 +38,7 @@ def chart(info):
                 f'<rect x="228" y="{y}" width="{width:.2f}" height="18" fill="{color}"/>',
                 f'<text x="{238 + width:.2f}" y="{y + 14}">{value:,.2f}</text>',
             ))
-    lines.append(f'<text x="20" y="{height - 14}">Medians across launches. Each panel has its own zero-based scale.</text>')
+    lines.append(f'<text x="20" y="{height - 14}">Lower is better. Each panel has its own zero-based scale.</text>')
     return '\n'.join(lines + ['</g>', '</svg>', ''])
 
 
