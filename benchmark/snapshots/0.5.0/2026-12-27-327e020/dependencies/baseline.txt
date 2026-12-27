@@ -1,0 +1,23 @@
+pvrlabs.coilbase.samples:petclinic:jar:1.0-SNAPSHOT
++- io.avaje:avaje-http-api:jar:3.12.1:compile
++- xyz.pvrlabs:coilbase-jex:jar:0.1.0-preview4:compile
+|  +- xyz.pvrlabs:coilbase-core:jar:0.1.0-preview4:compile
+|  |  \- org.jdbi:jdbi3-core:jar:3.55.0:compile
+|  |     \- io.leangen.geantyref:geantyref:jar:2.0.1:compile
+|  +- io.avaje:avaje-jex:jar:3.6:compile
+|  |  \- io.avaje:avaje-applog:jar:1.2:compile
+|  +- io.avaje:avaje-jex-static-content:jar:3.6:compile
+|  +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile
+|  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+|  |  \- com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile
+|  \- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile
++- gg.jte:jte-runtime:jar:3.2.4:compile
++- com.h2database:h2:jar:2.5.250:compile
++- org.postgresql:postgresql:jar:42.7.10:compile
+|  \- org.checkerframework:checker-qual:jar:3.52.0:runtime
++- com.zaxxer:HikariCP:jar:7.0.2:compile
+|  \- org.slf4j:slf4j-api:jar:2.0.17:compile
++- com.github.ben-manes.caffeine:caffeine:jar:3.2.4:compile
+|  +- org.jspecify:jspecify:jar:1.0.0:compile
+|  \- com.google.errorprone:error_prone_annotations:jar:2.49.0:compile
+\- org.slf4j:slf4j-simple:jar:2.0.17:compile

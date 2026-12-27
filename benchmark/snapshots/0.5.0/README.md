@@ -1,6 +1,7 @@
 # CoilBase 0.5.0 comparison inputs
 
-**Availability:** Unreleased (0.5.0-SNAPSHOT).
+This record covers the pre-release CoilBase 0.5.0-SNAPSHOT experiments.
+The published 0.5.0 artifacts have a separate [PostgreSQL comparison](2026-12-27-327e020/release-comparison/README.md).
 
 The compatibility run used Java 25, the [PetClinic port at 1d479fc](https://github.com/ejboy/coilbase-petclinic/commit/1d479fc89a6d712ee1f57caf17a5fe27561fa21e)
 with only the CoilBase version changed, and the [CoilBase candidate at 7a666f5](https://github.com/PVRLabs/coilbase/commit/7a666f5ddde5dc1ac44bddc600c25d84ac732924).
@@ -10,7 +11,8 @@ changes only the Boot parent from 4.1.0 to 4.2.1.
 ## Reproduce the H2 contract
 
 Install the candidate with `mvn clean install` from the CoilBase checkout.
-From this PetClinic checkout, use a fresh directory for Spring.
+Use a PetClinic checkout at `1d479fc` with its CoilBase dependency set to
+`0.5.0-SNAPSHOT` and a fresh directory for Spring.
 
 ```sh
 spring=$(mktemp -d)/spring
@@ -33,8 +35,8 @@ passed the [shared PostgreSQL checks](../../../contract/README.md) on
 Java 25 with two disposable databases on local PostgreSQL 16.4. The runner
 verified committed rows and persistence after restart for both applications.
 It also confirmed that visiting another owner page can consume the CoilBase
-flash message before the redirect target. Dedicated VM measurements remain
-pending.
+flash message before the redirect target. This candidate run was a contract
+check on the development host.
 
 ## Local H2 pilot
 

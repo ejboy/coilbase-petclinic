@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 358" role="img" aria-labelledby="title">
+<title id="title">PetClinic readiness, quiet application RSS, and deployment size</title>
+<rect width="780" height="358" fill="#f8fafc"/>
+<g font-family="system-ui,sans-serif" font-size="14" fill="#17212f">
+<text x="20" y="28" font-weight="700">Database-backed readiness (ms)</text>
+<text x="20" y="56">coilbase-0.5.0</text>
+<rect x="228" y="42" width="61.71" height="18" fill="#176c91"/>
+<text x="299.71" y="56">2,275.13</text>
+<text x="20" y="85">spring-4.2.1</text>
+<rect x="228" y="71" width="390.00" height="18" fill="#3d7650"/>
+<text x="628.00" y="85">14,377.91</text>
+<text x="20" y="134" font-weight="700">Quiet application RSS (MiB)</text>
+<text x="20" y="162">coilbase-0.5.0</text>
+<rect x="228" y="148" width="163.93" height="18" fill="#176c91"/>
+<text x="401.93" y="162">125.62</text>
+<text x="20" y="191">spring-4.2.1</text>
+<rect x="228" y="177" width="390.00" height="18" fill="#3d7650"/>
+<text x="628.00" y="191">298.84</text>
+<text x="20" y="240" font-weight="700">Deployment size (MiB)</text>
+<text x="20" y="268">coilbase-0.5.0</text>
+<rect x="228" y="254" width="57.49" height="18" fill="#176c91"/>
+<text x="295.49" y="268">9.39</text>
+<text x="20" y="297">spring-4.2.1</text>
+<rect x="228" y="283" width="390.00" height="18" fill="#3d7650"/>
+<text x="628.00" y="297">63.71</text>
+<text x="20" y="344">Medians across launches. Each panel has its own zero-based scale.</text>
+</g>
+</svg>

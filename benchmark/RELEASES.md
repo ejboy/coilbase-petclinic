@@ -1,7 +1,10 @@
 # Running a PetClinic release comparison
 
 Run this for each CoilBase release and again after a material JVM, dependency
-or application change. Use the same application source to isolate library
+or application change. Prepare the upgrade on a feature branch. Include
+the PetClinic changelog entry, numeric results and charts in the release PR
+and merge into `main` after verification and review.
+Use the same application source to isolate library
 upgrades. Keep the [version index](snapshots/README.md) append-only and keep
 AOT separate. Run commands from the PetClinic repository root on macOS or
 Linux with Java 25, Maven, Python 3.10 or newer and `lsof`. Keep the scripts directory
@@ -87,10 +90,10 @@ different timing windows. Compare like runs within this series.
 1. Inspect failures, fixture checks, version pins, response sizes, quiet
    sample counts and per-launch variation. Keep failed runs private for
    diagnosis. The runner refuses to overwrite an existing directory.
-2. Review only `review/README.md` and `review/results.json` for publication.
+2. Review `review/README.md`, `review/results.json` and `review/comparison.svg` for publication.
    The JSON includes deployment file names, hashes and platform metadata.
    Keep logs, launch commands, credentials, host paths and raw captures private.
-3. Copy the reviewed pair into a new
+3. Copy the three reviewed files into a new
    `benchmark/snapshots/<version>/<date>-<revision>/` directory. Add source
    commits, patches, dependency trees, contract outcomes, hardware, database
    settings and limitations in a sibling `inputs.md`. Link the run and inputs
@@ -98,4 +101,4 @@ different timing windows. Compare like runs within this series.
    measurements and identify pilots explicitly. Publish after review.
 4. To reproduce the report, copy `results.json` into an empty directory and
    run `python3 benchmark/scripts/report.py /path/to/results.json`. It creates
-   a sibling README and refuses to replace one.
+   a sibling README and SVG chart and refuses to replace existing files.

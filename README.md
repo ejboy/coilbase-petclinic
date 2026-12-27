@@ -4,16 +4,21 @@ A [CoilBase](https://github.com/PVRLabs/coilbase) port of [Spring PetClinic](htt
 
 The application supports owner search and editing, pets, visits, and veterinarian pages. It uses Avaje Jex routes, Jdbi-backed repositories, explicit service transactions and JTE templates. The [migration guide](docs/migration.md) traces the rewrite from JPA relationships to batched SQL and shows [how the port replaces `@Cacheable` with Caffeine](docs/migration.md#replacing-cacheable-with-caffeine). The [shared HTTP contract](contract/README.md) compares representative workflows with the pinned Spring application.
 
-In the original PostgreSQL experiment with CoilBase 0.1.0-preview4 and Spring Boot 4.1.0, the CoilBase application reached a database-backed owner page in a median 2.63 seconds, compared with 19.76 seconds for Spring. Application RSS medians were 125.9 MiB and 304.4 MiB respectively. These results compare complete applications under one short exploratory workload. They do not measure framework overhead or production capacity. See the [benchmark](benchmark/README.md) for the method, results and limitations.
+## Latest benchmark
 
-The [release comparison index](benchmark/snapshots/README.md) tracks results by CoilBase version.
+On an Ubuntu 24.04 VM with 1 vCPU, 1 GiB RAM and PostgreSQL 18.7, PetClinic
+on CoilBase 0.5.0 reached the database-backed owner page in a median 2.28
+seconds and used 125.62 MiB of quiet RSS. Spring Boot 4.2.1 took 14.38
+seconds and used 298.84 MiB. The comparison covers complete applications
+under a short, read-only workload. See the [release report](benchmark/snapshots/0.5.0/2026-12-27-327e020/release-comparison/README.md)
+for the ranges and per-path latency.
 
-A separate [JVM AOT experiment](docs/aot-experiment.md) measures Spring Boot and CoilBase with trained caches and discusses the deployment tradeoffs.
+![Database-backed readiness, quiet application RSS and deployment size on the release benchmark VM](benchmark/snapshots/0.5.0/2026-12-27-327e020/release-comparison/comparison.svg)
 
-![Comparison of database-backed owner response, application RSS and deployment size for Spring and CoilBase PetClinic](docs/images/results.svg)
-
-Owner response is the median of three launches from the separate database-readiness follow-up. RSS is the median during the workload and quiet interval. Deployment size includes the uncompressed application JAR and runtime libraries. Each chart has its own zero-based scale.
-
+The [PetClinic changelog](CHANGELOG.md) tracks application changes. The
+[release comparison index](benchmark/snapshots/README.md) includes the
+original PostgreSQL comparison, the dependency-only runs and the separate
+JVM AOT experiment.
 
 ![Owner detail page showing the sample Franklin fixture](docs/images/owner.png)
 
@@ -21,9 +26,8 @@ The owner detail page uses the sample data and static assets from Spring PetClin
 
 ## Run locally
 
-Requires Java 25 and Maven. This branch uses CoilBase `0.5.0-SNAPSHOT`.
-First run `mvn clean install` in a [CoilBase 0.5.0 checkout](https://github.com/PVRLabs/coilbase/tree/release/0.5.0).
-See the [upgrade plan](docs/coilbase-0.5.0-plan.md) and [comparison inputs](benchmark/snapshots/0.5.0/README.md) for the exact revisions.
+Requires Java 25 and Maven. Maven resolves CoilBase `0.5.0` from the PVR Labs Maven repository.
+See the [upgrade plan](docs/coilbase-0.5.0-plan.md) and [comparison inputs](benchmark/snapshots/0.5.0/2026-12-27-327e020/inputs.md) for the exact revisions.
 Then run from this directory:
 
 ```sh
@@ -33,8 +37,6 @@ Then run from this directory:
 Open http://localhost:8080. The script builds the application and initializes a dedicated H2 database in `.demo-db/` on first launch. Subsequent launches preserve changes. If `PETCLINIC_DB` is set, the script uses that database without initializing it; configure its schema and credentials separately. The application never initializes its schema automatically. Set `PORT`, `PETCLINIC_DB_USER` and `PETCLINIC_DB_PASSWORD` as needed. For the local H2 demo, the script defaults `PETCLINIC_SECURE_COOKIE` to `false` for HTTP. With an external database, the application keeps its secure-cookie default unless explicitly configured.
 
 ## Startup settings
-
-**Availability:** Unreleased (0.5.0-SNAPSHOT).
 
 The application reads JVM system properties first, then the named environment
 variables, then the defaults below. An empty value stops lookup. The secure-cookie setting

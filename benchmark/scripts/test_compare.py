@@ -5,11 +5,12 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
+from xml.etree import ElementTree
 
 from compare import check_postgres, deployment, matching_fixtures, summarize
 from fixture import COUNTS
 from launch import check_port, verify_listener
-from report import render
+from report import chart, render
 
 
 class ReleaseComparisonTest(unittest.TestCase):
@@ -131,6 +132,21 @@ class ReleaseComparisonTest(unittest.TestCase):
         row = dict(deployment='spring', round=1, paths={str(i): {} for i in range(8)})
         with self.assertRaisesRegex(ValueError, 'duplicate round'):
             render(dict(rounds=2, deployments={'spring': {}}, runs=[row, row]))
+
+    def test_chart_uses_launch_medians_and_deployment_size(self):
+        name = 'coilbase-0.5.0'
+        info = {
+            'deployments': {name: {'bytes': 2**20}},
+            'runs': [
+                {'deployment': name, 'owner_ms': ready, 'quiet_mib': rss}
+                for ready, rss in [(140, 96), (100, 90), (900, 200)]
+            ],
+        }
+        svg = ElementTree.fromstring(chart(info))
+        labels = [element.text for element in svg.iter('{http://www.w3.org/2000/svg}text')]
+        self.assertIn(name, labels)
+        for value in ('140.00', '96.00', '1.00'):
+            self.assertIn(value, labels)
 
 
 if __name__ == '__main__':

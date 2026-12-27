@@ -62,8 +62,6 @@ The full list takes two queries. A nonempty HTML page also needs a count.
 
 ## Replacing @Cacheable with Caffeine
 
-**Availability** — PetClinic on CoilBase 0.5.0-SNAPSHOT.
-
 The [original benchmark](../benchmark/README.md) gave us a reason to
 revisit this endpoint. Spring served vet JSON faster than the first port.
 When we traced both requests, we found that Spring could skip SQL entirely

@@ -1,6 +1,6 @@
 # PetClinic upgrade plan for CoilBase 0.5.0
 
-**Availability:** Unreleased (0.5.0-SNAPSHOT).
+PetClinic now uses the published CoilBase 0.5.0 dependency.
 
 Keep PetClinic recognizable to a Spring developer. Preserve the public pages,
 form submissions, validation, redirects, JSON, fixture data and database writes.
@@ -77,9 +77,9 @@ further tuning for benchmark results.
 
 ## 5. Record the release comparison
 
-- [ ] Follow the [versioned comparison protocol](../benchmark/snapshots/README.md).
-  Run the old and new CoilBase builds and both Spring parents on one machine.
-  Measure application changes separately from dependency upgrades.
-- [ ] Replace the snapshot with published 0.5.0 when available. Repeat the
-  contract and measurement on the final artifacts, retain the candidate
-  record, then update the README chart with the exact run and environment.
+- [x] Run both CoilBase versions and both Spring parents on the same VM in
+  the [dependency comparison](../benchmark/snapshots/0.5.0/2026-12-27-327e020/dependency-comparison/README.md).
+- [x] Replace the snapshot with published CoilBase 0.5.0.
+- [x] Repeat the contract and measurement on the final artifacts in the
+  [release comparison](../benchmark/snapshots/0.5.0/2026-12-27-327e020/release-comparison/README.md).
+  Retain the candidate record and link the release chart from the README.

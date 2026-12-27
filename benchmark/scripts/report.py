@@ -1,9 +1,45 @@
 #!/usr/bin/env python3
 """Render a version comparison from the numeric record without starting applications."""
+from html import escape
 import json
 from pathlib import Path
 from statistics import median
 import sys
+
+
+def chart(info):
+    builds = info['deployments']
+    runs = info['runs']
+    metrics = [
+        ('Database-backed readiness (ms)', {name: median(
+            r['owner_ms'] for r in runs if r['deployment'] == name) for name in builds}),
+        ('Quiet application RSS (MiB)', {name: median(
+            r['quiet_mib'] for r in runs if r['deployment'] == name) for name in builds}),
+        ('Deployment size (MiB)', {name: build['bytes'] / 2**20 for name, build in builds.items()}),
+    ]
+    panel_height = 48 + 29 * len(builds)
+    height = panel_height * len(metrics) + 40
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 {height}" role="img" aria-labelledby="title">',
+        '<title id="title">PetClinic readiness, quiet application RSS, and deployment size</title>',
+        f'<rect width="780" height="{height}" fill="#f8fafc"/>',
+        '<g font-family="system-ui,sans-serif" font-size="14" fill="#17212f">',
+    ]
+    for index, (title, values) in enumerate(metrics):
+        top = index * panel_height
+        scale = 390 / max(values.values())
+        lines.append(f'<text x="20" y="{top + 28}" font-weight="700">{title}</text>')
+        for row, (name, value) in enumerate(values.items()):
+            y = top + 42 + 29 * row
+            width = value * scale
+            color = '#176c91' if name.startswith('coilbase-') else '#3d7650'
+            lines.extend((
+                f'<text x="20" y="{y + 14}">{escape(name)}</text>',
+                f'<rect x="228" y="{y}" width="{width:.2f}" height="18" fill="{color}"/>',
+                f'<text x="{238 + width:.2f}" y="{y + 14}">{value:,.2f}</text>',
+            ))
+    lines.append(f'<text x="20" y="{height - 14}">Medians across launches. Each panel has its own zero-based scale.</text>')
+    return '\n'.join(lines + ['</g>', '</svg>', ''])
 
 
 def render(info):
@@ -33,6 +69,7 @@ def render(info):
              '', 'Values show the median and range across launches. Readiness ends at the first complete '
              'owner 1 response containing Franklin. RSS uses the median of one-second samples per launch. '
              'Deployment size counts the application and library JARs.', '',
+             '![Readiness, quiet RSS and deployment size by deployment](comparison.svg)', '',
              '| Deployment | Owner ready (ms) | Quiet RSS (MiB) | Workload + quiet RSS (MiB) | Bytes |',
              '| --- | ---: | ---: | ---: | ---: |']
     for name, group in groups.items():
@@ -53,7 +90,14 @@ def render(info):
 if __name__ == '__main__':
     source = Path(sys.argv[1])
     output = source.with_name('README.md')
-    report = render(json.loads(source.read_text()))
+    graph = source.with_name('comparison.svg')
+    info = json.loads(source.read_text())
+    report = render(info)
+    svg = chart(info)
+    if output.exists() or graph.exists():
+        raise FileExistsError('Choose a directory without an existing report or chart')
     with output.open('x') as f:
         f.write(report)
-    print(f'Review {output} and {source} before publication.')
+    with graph.open('x') as f:
+        f.write(svg)
+    print(f'Review {output}, {source} and {graph} before publication.')
