@@ -4,6 +4,8 @@ A [CoilBase](https://github.com/PVRLabs/coilbase) port of [Spring PetClinic](htt
 
 The application supports owner search and editing, pets, visits, and veterinarian pages. It uses Avaje Jex routes, Jdbi-backed repositories, explicit service transactions and JTE templates. The [migration guide](docs/migration.md) traces the rewrite from JPA relationships to batched SQL and shows [how the port replaces `@Cacheable` with Caffeine](docs/migration.md#replacing-cacheable-with-caffeine). The [shared HTTP contract](contract/README.md) compares representative workflows with the pinned Spring application.
 
+![CoilBase PetClinic - Much Java. Less RAM.](docs/images/cover.jpg)
+
 ## Latest benchmark
 
 On an Ubuntu 24.04 VM with 1 vCPU, 1 GiB RAM and PostgreSQL 18.7, PetClinic
